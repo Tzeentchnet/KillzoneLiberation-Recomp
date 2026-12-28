@@ -491,14 +491,13 @@ instruction-for-instruction against the patched PPSSPP interpreter using
 
 ## Releases
 
-Every `v*` tag is published with a deterministic corresponding-source zip
-containing the parent tree and the exact pinned `external/psp-recomp` tree.
-Use that attached `-source.zip` rather than GitHub's automatically generated
-source archive, which records only the submodule gitlink. The
-[release workflow](.github/workflows/release.yml) refuses dirty or mismatched
-trees and runs the content audit before publishing.
+Attach a deterministic corresponding-source zip to every `v*` release. It
+contains the parent tree and the exact pinned `external/psp-recomp` tree. Use
+that `-source.zip` rather than GitHub's automatically generated source archive,
+which records only the submodule gitlink. The script refuses dirty or
+mismatched trees and runs the content audit before writing the archive.
 
-Build the same archive locally from a clean checkout with:
+Build it from a clean checkout with:
 
 ```text
 # Windows
