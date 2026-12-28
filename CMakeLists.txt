@@ -265,7 +265,7 @@ endif()
 set(KZL_RUNTIME_SRCS
   ${RT}/recomp.c ${RT}/dispatch_table.c ${RT}/fpu_mode.c ${RT}/fps_counter.c
   ${KZL_PLATFORM_SRCS} ${RT}/perf_stats.c ${RT}/display_state.c
-  ${RT}/host_lifecycle.c
+  ${RT}/host_lifecycle.c ${RT}/log_file.c
   ${RT}/interp_runtime.cpp
   ${PSP_RECOMP_DIR}/src/ref/interp.cpp
   ${RT}/module.c ${RT}/vfpu_interp.c ${RT}/vfpu_asin.c ${RT}/hle.c
