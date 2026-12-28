@@ -11,7 +11,7 @@ Windows builds use clang-cl with Direct3D 12 or Vulkan, XAudio2, Media
 Foundation, and SDL3. Apple Silicon builds use native arm64 code, AppKit,
 SDL3, VideoToolbox, and Vulkan over Metal through MoltenVK. Both platforms
 share the same recompiled game code, PSP-compatible savedata, input system,
-software reference renderer, and optional twin-stick controls.
+software reference renderer, and twin-stick controls.
 
 This project is not affiliated with or endorsed by Guerrilla or Sony
 Interactive Entertainment. It does not distribute a game executable, generated
@@ -37,7 +37,7 @@ game code, disc data, saves, or other game assets.
 | Gameplay | Tutorial and Mission 1 paths have been completed on Windows; deterministic menu, movie, and live Mission 1 routes pass on macOS; full-game validation remains in progress |
 | Graphics | D3D12, Vulkan, and software on Windows; Vulkan through MoltenVK/Metal and software on macOS; hardware renderers support 1x-8x internal rendering, 1x-5x xBRZ, and SMAA 1x High |
 | Audio/video | XAudio2 and Media Foundation on Windows; SDL3 audio and VideoToolbox on macOS; shared SAS/ATRAC support |
-| Input | Keyboard/mouse, SDL gamepads, native remapping, hot-plug recovery, and optional twin-stick controls |
+| Input | Keyboard/mouse, SDL gamepads, native remapping, hot-plug recovery, and twin-stick controls (on by default, experimental) |
 | Saves | PSP-compatible secure savedata is implemented; full-game validation remains in progress |
 | Online | Original infrastructure services are gone; ad-hoc multiplayer is not implemented |
 | Distribution | Source release only; the executable/app and generated game image are built locally |
@@ -412,7 +412,9 @@ D3D12 is the recommended Windows renderer; Vulkan is the production renderer
 on macOS. Both support 1x-8x internal resolution, 1x-5x xBRZ texture scaling,
 and SMAA 1x High. A pixel-exact software reference renderer remains available
 for diagnostics. `input.ini` holds keyboard, mouse, gamepad, analog, and
-experimental opt-in twin-stick settings.
+twin-stick settings. Twin-stick controls are on by default and still
+experimental; clear the checkbox in the controller dialog for the PSP's own
+scheme.
 
 See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for the full graphics
 dialog reference, the 4K path, the controller remapper, and the twin-stick

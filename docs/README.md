@@ -15,7 +15,7 @@ platforms, prerequisites, build commands, and public project status.
 - [FINDINGS.md](FINDINGS.md) — evidence-backed technical findings with stable
   `F-xxx` identifiers across the Windows and Apple Silicon work.
 - [twinstickresearch.md](twinstickresearch.md) — original hidden-control
-  research plus the implemented opt-in twin-stick design.
+  research plus the implemented twin-stick design.
 - [WORK_DONE.md](WORK_DONE.md) — chronological development archive. Branch
   names and platform descriptions in dated entries reflect their historical
   state.
