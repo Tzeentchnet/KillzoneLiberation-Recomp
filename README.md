@@ -470,15 +470,15 @@ cmake --build --preset macos-arm64-runtime --target kzl_runtime_compile
 ```
 
 Full HLE, renderer, movie/audio, and protected 50-frame comparison tests require
-locally generated code and a user-supplied disc; they are run only on the
-trusted self-hosted workflow.
-That workflow also compares the runtime's unique interpreter-fallback targets
-against `config/kzl_dispatch_misses.txt`; the supported capture currently
-allows no generated-dispatch misses.
-Three scheduler CPU windows are also compared instruction-for-instruction
-against the patched PPSSPP interpreter using
-`config/kzl_scheduler_trace_points.txt`; trace files remain protected and only
-the JSON pass/fail summary is retained.
+locally generated code and a user-supplied disc, so GitHub Actions does not run
+them. Run them locally with the tools described in
+[tools/ppsspp/README.md](tools/ppsspp/README.md).
+`tools/kzl/golden_frames.py` also compares the runtime's unique
+interpreter-fallback targets against `config/kzl_dispatch_misses.txt`; the
+supported capture currently allows no generated-dispatch misses.
+`tools/kzl/scheduler_trace.py` compares three scheduler CPU windows
+instruction-for-instruction against the patched PPSSPP interpreter using
+`config/kzl_scheduler_trace_points.txt`. Do not publish the captures or traces.
 
 ## Repository layout
 

@@ -149,16 +149,6 @@ Each template is copied to a temporary directory before use, so the protected ba
 modified. `KZL_GOLDEN_PPSSPP_MEMSTICK` and `KZL_GOLDEN_RUNTIME_MEMSTICK` provide the two defaults;
 `KZL_GOLDEN_MEMSTICK` remains a legacy fallback for local experiments.
 
-The `Golden frames` workflow runs only on the protected `kzl-golden` self-hosted Windows runner.
-Configure these repository variables with runner-local paths:
-
-- `KZL_GOLDEN_ISO`
-- `KZL_GOLDEN_PPSSPP_HEADLESS`
-- `KZL_GOLDEN_PPSSPP_MEMSTICK`
-- `KZL_GOLDEN_RUNTIME_MEMSTICK`
-- `KZL_GOLDEN_GEN_DIR`
-- `KZL_GOLDEN_SDL3_DIR`
-- `KZL_GOLDEN_DXC`
-
-The workflow uploads only `ppmdiff.json` and deletes captured PPMs after every run. It never
-publishes screenshots, savedata, generated game code, or other copyrighted payloads.
+This comparison runs only locally, not in GitHub Actions. Keep its output in the ignored `build/`
+directory, and do not publish screenshots, savedata, generated game code, or other copyrighted
+payloads.
