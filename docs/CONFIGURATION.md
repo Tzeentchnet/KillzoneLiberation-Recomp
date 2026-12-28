@@ -159,14 +159,16 @@ reported in the runtime log while the last valid setup remains active.
 
 ## Twin-stick controller scheme
 
-Twin-stick controls are experimental, opt-in, and disabled by default. Enable
-**Experimental twin-stick controls** in the remapper or set:
+Twin-stick controls are on by default and still experimental. They act only
+while a controller is connected; playing with keyboard and mouse alone is
+unchanged. For the PSP's own control scheme, clear **Enable experimental
+twin-stick controls** in the remapper or set:
 
 ```ini
-twin_stick.enabled = true
+twin_stick.enabled = false
 ```
 
-Enabling the mode from an off state loads this tested, editable preset:
+The mode starts with this tested, editable preset:
 
 | Input | Action |
 |---|---|
@@ -178,10 +180,18 @@ Enabling the mode from an off state loads this tested, editable preset:
 | D-pad | PSP D-pad and menu navigation |
 
 Horizontal and vertical right-stick reversal are independent remapper options;
-the preset uses normal horizontal and reversed vertical aim. Centering the
-right stick restores the game's original facing behavior. The temporary hidden
-movement profile is applied only while a controller is connected, is not
-marked dirty in the PSP save profile, and is restored on disconnect. The native
+the preset uses normal horizontal and reversed vertical aim. Clearing the
+checkbox returns LB, LT, RB, RT, and the aim directions to the standard
+controls; checking it loads the preset again. Centering the right stick
+restores the game's original facing behavior.
+
+An `input.ini` that an older version wrote and nobody changed switches to
+twin-stick the next time the game starts. A customized file is left as it is:
+check the box to turn twin-stick on there.
+
+The temporary hidden movement profile is applied only while a controller is
+connected and is restored on disconnect. The runtime takes it out of the
+profile the game saves, so saves keep the standard controls. The native
 right-stick facing hook currently targets on-foot control; other gameplay
 contexts retain their original aim behavior.
 

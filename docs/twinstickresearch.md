@@ -8,10 +8,10 @@ Every game address below applies only to the target pinned in
 
 > [!NOTE]
 > This document preserves the original investigation and the failed Stage 1
-> experiment. Stage 2 is now implemented as an opt-in, default-off runtime
-> enhancement: the left stick drives movement, a native side channel carries
-> the right-stick aim vector, and a targeted on-foot controller hook applies
-> facing. See [CONFIGURATION.md](CONFIGURATION.md#twin-stick-controller-scheme)
+> experiment. Stage 2 is now implemented as a runtime enhancement: the left
+> stick drives movement, a native side channel carries the right-stick aim
+> vector, and a targeted on-foot controller hook applies facing. It was opt-in
+> when this was written and has been on by default since December 2026. See [CONFIGURATION.md](CONFIGURATION.md#twin-stick-controller-scheme)
 > for current user settings. It remains experimental and does not imply that
 > the original PSP game contained a hidden native twin-stick mode.
 
@@ -407,6 +407,15 @@ Use an isolated save directory and either:
 - restore the original values before any save operation.
 
 Do not change the serialized profile layout.
+
+Not marking the profile dirty turned out not to be enough. The game packs the
+whole profile into `KZL.BIN` whenever it saves for another reason, such as a
+changed difficulty, and the overlay is in place at that moment. A save written
+that way selects digital movement permanently: with twin-stick off, the analog
+stick turns the player but no longer moves them. The runtime therefore restores
+the original mappings in the copy it writes, recalculates the MD5 that follows
+the profile, and puts the standard mappings back into a loaded profile that
+holds the complete overlay.
 
 ## Validation matrix
 
