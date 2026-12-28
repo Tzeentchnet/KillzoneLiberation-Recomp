@@ -1763,3 +1763,25 @@ the clang-cl runtime build.
 - **Impact:** platform support is no longer split across long-lived title or
   runtime branches. The two `main` branches and the title's runtime gitlink are
   the authoritative build relationship.
+
+### F-105 Exact function reuse is stable at full KZL scale — Confirmed
+
+- **Inputs:** the supported v1.20 `KZL.PRX`, its production jump-table and
+  override files, the measured hot-function list, and the shared exact-cache
+  implementation, then uncommitted on top of runtime `66c18a5` and later
+  committed as `658fd79`.
+- **Observation:** the first split generation emitted 42,600 functions with no
+  trapping stubs and wrote 42,298 cache entries. The unchanged rerun reported
+  42,298 hits, zero misses, and zero writes. Content hashes and modification
+  times for all 353 generated translation units were unchanged.
+- **Evidence:** all 353 cached translation units compiled into `kzl_game.lib`
+  with clang-cl 19.1.5. Full-driver linking exposed that the parent CMake
+  runtime list had not followed shared `main`; adding `module.c`,
+  `memstick_state.c`, and `fps_counter.c` restored a successful `kzl.exe`
+  link.
+- **Interpretation:** exact generated-function caching scales to the complete
+  title without changing output. Consumer source manifests must still track
+  shared runtime additions.
+- **Impact:** preserve this full generation/hash/compile gate for codegen-cache
+  changes. Keep the cache, generated C, and extracted modules private and
+  ignored.
