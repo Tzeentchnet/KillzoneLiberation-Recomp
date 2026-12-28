@@ -319,6 +319,7 @@ if(KZL_ENABLE_D3D12)
     ${RT}/gpu_d3d12/present.cpp
     ${RT}/gpu_d3d12/present_layout.cpp
     ${RT}/gpu_d3d12/shader_state.cpp
+    ${RT}/gpu_d3d12/smaa.cpp
     ${RT}/gpu_d3d12/texture.cpp
     ${RT}/gpu_d3d12/texture_key.cpp
     ${RT}/gpu_d3d12/vertex.cpp)
