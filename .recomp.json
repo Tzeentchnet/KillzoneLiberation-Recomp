@@ -8,7 +8,9 @@
     "region": "USA",
     "revision": "1.20",
     "serial": "UCUS-98646",
-    "sha1": "5bc4fc8cd8d72c9c2e7c1c03a4325a29bed6e69a"
+    "sha1": "5bc4fc8cd8d72c9c2e7c1c03a4325a29bed6e69a",
+    "crc32": "d004b193",
+    "size": 568498176
   },
   "project": "Killzone: Liberation Recomp",
   "status": "in-progress",
@@ -17,6 +19,18 @@
     "macOS"
   ],
   "toolchain": "psp-recomp",
-  "approach": "Static recompilation of Allegrex code with a native HLE runtime and D3D12/Vulkan renderers.",
-  "notes": "Mission 1 routes are working; full-game, challenge, Chapter 5, and soak validation remain in progress."
+  "approach": "Static recompilation of PSP Allegrex code with a native HLE runtime and D3D12, Vulkan, or software rendering.",
+  "maintainers": [
+    {
+      "name": "Tzeentchnet",
+      "link": "https://github.com/Tzeentchnet"
+    }
+  ],
+  "links": [
+    {
+      "label": "Project status",
+      "url": "https://github.com/Tzeentchnet/KillzoneLiberation-Recomp#project-status"
+    }
+  ],
+  "notes": "The tutorial and Mission 1 have been completed on Windows, and menu, movie, and Mission 1 routes pass on macOS; Chapters 2-4, challenges, Chapter 5, and long-soak validation remain open. Ad-hoc multiplayer is not implemented."
 }
